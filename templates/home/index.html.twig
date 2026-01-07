@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Gestion Rendez-vous{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <h3>Gestion des Rendez-vous Médicaux</h3>
+            </div>
+            <div class="card-body text-center py-5">
+                <h4 class="mb-4">Bienvenue sur notre plateforme</h4>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-5 mb-3">
+                        <a href="{{ path('app_enregistrer_rdv') }}" class="btn btn-primary btn-lg w-100 py-3">
+                            1) Enregistrer un Rendez-vous
+                            <br><small>(Patient)</small>
+                        </a>
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <a href="{{ path('app_validation_rdv') }}" class="btn btn-success btn-lg w-100 py-3">
+                            2) Validation Rendez-vous
+                            <br><small>(Secrétaire)</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

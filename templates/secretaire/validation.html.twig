@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}2) Validation rendez-vous{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        
+        <h4 class="mb-3">2) Validation rendez-vous</h4>
+        
+        <div class="card">
+            <div class="card-header">
+                Validation de rendez-vous
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Id</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Adresse</th>
+                            <th>Téléphone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for demande in demandes %}
+                        <tr>
+                            <td>{{ loop.index0 }}</td>
+                            <td>{{ demande.patient.nom }}</td>
+                            <td>{{ demande.patient.prenom }}</td>
+                            <td>{{ demande.patient.adresse }}</td>
+                            <td>{{ demande.patient.telephone }}</td>
+                            <td>
+                                <a href="{{ path('app_valider_rdv', {id: demande.id}) }}" class="btn btn-success btn-sm">VALIDEE</a>
+                                <a href="{{ path('app_en_attente_rdv', {id: demande.id}) }}" class="btn btn-warning btn-sm">EN ATTENTE</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
